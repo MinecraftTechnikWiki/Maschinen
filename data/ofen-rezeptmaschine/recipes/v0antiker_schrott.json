@@ -1,0 +1,9 @@
+{
+  "type": "smelting",
+  "ingredient": {
+    "item": "minecraft:diamond_block"
+  },
+  "result": "minecraft:ancient_debris",
+  "experience": 0.8,
+  "cookingtime": 800
+}

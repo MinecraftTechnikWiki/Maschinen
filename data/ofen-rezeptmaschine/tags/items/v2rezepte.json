@@ -1,0 +1,18 @@
+{
+  "values": [
+    "#ofen-rezeptmaschine:v2menu",
+    "minecraft:dropper",
+    "minecraft:item_frame",
+    "minecraft:furnace",
+    "minecraft:coal",
+    "minecraft:coal_block",
+    "minecraft:lava_bucket",
+    "minecraft:bucket",
+    "minecraft:iron_door",
+    "minecraft:basalt",
+    "minecraft:diamond_block",
+    "minecraft:ancient_debris",
+    "minecraft:iron_trapdoor",
+    "minecraft:blackstone"
+  ]
+}

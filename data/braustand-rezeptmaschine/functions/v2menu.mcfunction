@@ -1,0 +1,20 @@
+# Falls der Spieler die Glasscheiben gedroppt oder ins Inventar geholt hat, werden sie gelöscht.
+clear @a[distance=..5] #braustand-rezeptmaschine:v2menu{EigWeRezM.2Menu:true}
+kill @e[distance=..2,type=minecraft:item,nbt={Item:{tag:{EigWeRezM.2Menu:true} } },sort=nearest]
+
+# Um die tatsächlich belegten Slots zu zählen, werden alle anderen Slots freigeräumt. Die Anzahl der belegten Slot wird in eine Variable gespeichert.
+data remove block ~ ~ ~ Items[{tag:{EigWeRezM.2Menu:true} }]
+execute store result score VarWeRezM.2Slots PZBrRezM.2Fort run data get block ~ ~ ~ Items
+
+# Die gesperrten Slots werden schwarzen Glasscheiben aufgefüllt.
+replaceitem block ~ ~ ~ container.1 minecraft:black_stained_glass_pane{EigWeRezM.2Alle:true,EigWeRezM.2Menu:true,display:{Name:'{"text":""}'} }
+replaceitem block ~ ~ ~ container.5 minecraft:black_stained_glass_pane{EigWeRezM.2Alle:true,EigWeRezM.2Menu:true,display:{Name:'{"text":""}'} }
+
+# Die rote Glasscheibe gibt durch ihre Stapelzahl an, wie weit die Braudauer ist.
+replaceitem block ~ ~ ~ container.3 minecraft:red_stained_glass_pane{EigWeRezM.2Alle:true,EigWeRezM.2Menu:true,display:{Name:'{"text":"Dauer","color":"red","bold":true}'} }
+
+# Die grüne Glasscheibe zeigt durch ihre Stapelzahl wie weit der Fortschritt des Brauvorgangs ist.
+replaceitem block ~ ~ ~ container.4 minecraft:green_stained_glass_pane{EigWeRezM.2Alle:true,EigWeRezM.2Menu:true,display:{Name:'{"text":"Fortschritt","color":"green","bold":true}'} }
+
+# Wenn mindestens ein Slot belegt ist, wird die Inventar-Funktion aufgerufen.
+execute if score VarWeRezM.2Slots PZBrRezM.2Fort matches 1.. run function braustand-rezeptmaschine:v2inventar
