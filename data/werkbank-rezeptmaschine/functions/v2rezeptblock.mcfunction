@@ -11,22 +11,22 @@ execute if entity @s[scores={PZWeRezM.2Rezept=0}] if score VarWeRezM.2Slots PZWe
 execute if entity @s[scores={PZWeRezM.2Rezept=0}] if score VarWeRezM.2Slots PZWeRezM.2Rezept matches 1 if data block ~ ~ ~ {Items:[{Slot:11b,id:"minecraft:emerald_block",Count:1b,tag:{EigWeRezM.2BlockBlock:true} }]} run scoreboard players set @s PZWeRezM.2Rezept 3
 
 # Falls kein Rezept gefunden wurde, so wird der Ziel-Gegenstand gelöscht, da das Rezept nicht mehr zutrifft. Ansonsten wird die Rezepte-Funktion geladen.
-execute if entity @s[tag=EtiWeRezM.2Rezept,scores={PZWeRezM.2Rezept=0}] run replaceitem block ~ ~ ~ container.15 minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Rezept,scores={PZWeRezM.2Rezept=0}] run item replace block ~ ~ ~ container.15 with minecraft:air
 execute if entity @s[tag=!EtiWeRezM.2Rezept,scores={PZWeRezM.2Rezept=1..}] run function werkbank-rezeptmaschine:v2rezepte
 
 # Wenn das Rezept gefunden wurde und der Ziel-Gegenstand fehlt, so muss dieser entnommen worden sein und es wird ein Etikett vergeben.
 execute if entity @s[tag=EtiWeRezM.2Rezept,scores={PZWeRezM.2Rezept=1..}] unless data block ~ ~ ~ {Items:[{Slot:15b}]} run tag @s add EtiWeRezM.2Entnommen
 
 # Die 3x3-Slots werden komplett frei gemacht.
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.1 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.2 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.3 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.10 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.11 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.12 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.19 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.20 minecraft:air
-execute if entity @s[tag=EtiWeRezM.2Entnommen] run replaceitem block ~ ~ ~ container.21 minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.1 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.2 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.3 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.10 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.11 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.12 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.19 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.20 with minecraft:air
+execute if entity @s[tag=EtiWeRezM.2Entnommen] run item replace block ~ ~ ~ container.21 with minecraft:air
 
 # Nach der Entnahme erklingt ein Amboss-Geräusch.
 execute if entity @s[tag=EtiWeRezM.2Entnommen] run playsound minecraft:block.anvil.use master @a[distance=..5] ~ ~ ~ 1 1 0.1

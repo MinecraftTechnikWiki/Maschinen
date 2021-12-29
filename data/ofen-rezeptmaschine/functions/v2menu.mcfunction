@@ -7,17 +7,17 @@ data remove block ~ ~ ~ Items[{tag:{EigOfRezM.2Menu:true} }]
 execute store result score VarOfRezM.2Slots PZOfRezM.2Fort run data get block ~ ~ ~ Items
 
 # Die schwarzen Glasscheiben markieren die gesperrten Slots.
-replaceitem block ~ ~ ~ container.1 minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
-replaceitem block ~ ~ ~ container.2 minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.1 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.2 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
 
-replaceitem block ~ ~ ~ container.7 minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
-replaceitem block ~ ~ ~ container.8 minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.7 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.8 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
 
 # Die rote Glasscheibe, zeigt mit ihrer Stapelzahl die im späteren Verlauf variert die Brenndauer an.
-replaceitem block ~ ~ ~ container.3 minecraft:red_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Dauer","color":"red","bold":true}'} }
+item replace block ~ ~ ~ container.3 with minecraft:red_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Dauer","color":"red","bold":true}'} }
 
 # Die grüne Glasscheibe zeigt mit ihrer Stapelzahl den Erhitzungsfortschritt an.
-replaceitem block ~ ~ ~ container.4 minecraft:green_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Fortschritt","color":"green","bold":true}'} }
+item replace block ~ ~ ~ container.4 with minecraft:green_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Fortschritt","color":"green","bold":true}'} }
 
 # Wenn mindestens ein Slot von den nicht gesperrten Slots belegt ist, wird geprüft ob der untere Slot belegt ist und nur dann erhält der Rahmen ein Etikett. Falls die Brenndauer mindestens noch bei eins liegt, erhält er ebenfalls das Etikett. Anschließend wird der Wert vom Rahmen in eine Variable gespeichert.
 execute if score VarOfRezM.2Slots PZOfRezM.2Fort matches 1.. if data block ~ ~ ~ Items[{Slot:6b}] run tag @s add EtiOfRezM.2Material
