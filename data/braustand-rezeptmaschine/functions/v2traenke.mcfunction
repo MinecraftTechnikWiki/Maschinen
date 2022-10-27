@@ -1,4 +1,4 @@
-# Es wird für die erste Zutat geprüft welcher Trank vorliegt und darauf aufbauend wird der entsprechende ausgabe-Trank in den NBT-Speicher kopiert.
+# Es wird für die erste Zutat geprüft welcher Trank vorliegt und darauf aufbauend wird der entsprechende ausgabe-Trank in den Datenspeicher kopiert.
 execute if entity @s[scores={PZBrRezM.2Zut=1}] store success score VarBrRezM.2Brauen PZBrRezM.2Zut run data modify storage braustand-rezeptmaschine:v2daten "EigBrRezM.2Trank".tag{Potion:"minecraft:night_vision"} set value {Potion:"minecraft:water",CustomPotionColor:255255255,CustomPotionEffects:[{Id:15b,Amplifier:0b,Duration:800}],display:{Name:'{"text":"Trank der Blindheit","italic":false}'} }
 
 execute if entity @s[scores={PZBrRezM.2Zut=1}] if score VarBrRezM.2Brauen PZBrRezM.2Zut matches 0 store success score VarBrRezM.2Brauen PZBrRezM.2Zut run data modify storage braustand-rezeptmaschine:v2daten "EigBrRezM.2Trank".tag{Potion:"minecraft:strength"}.Potion set value "minecraft:weakness"

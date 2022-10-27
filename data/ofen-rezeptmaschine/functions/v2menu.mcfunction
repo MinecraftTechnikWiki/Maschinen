@@ -7,11 +7,13 @@ data remove block ~ ~ ~ Items[{tag:{EigOfRezM.2Menu:true} }]
 execute store result score VarOfRezM.2Slots PZOfRezM.2Fort run data get block ~ ~ ~ Items
 
 # Die schwarzen Glasscheiben markieren die gesperrten Slots.
-item replace block ~ ~ ~ container.1 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
-item replace block ~ ~ ~ container.2 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.1 with minecraft:black_stained_glass_pane
+item replace block ~ ~ ~ container.2 with minecraft:black_stained_glass_pane
 
-item replace block ~ ~ ~ container.7 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
-item replace block ~ ~ ~ container.8 with minecraft:black_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+item replace block ~ ~ ~ container.7 with minecraft:black_stained_glass_pane
+item replace block ~ ~ ~ container.8 with minecraft:black_stained_glass_pane
+
+data modify block ~ ~ ~ Items[{id:"minecraft:black_stained_glass_pane"}].tag merge value {EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
 
 # Die rote Glasscheibe, zeigt mit ihrer Stapelzahl die im späteren Verlauf variert die Brenndauer an.
 item replace block ~ ~ ~ container.3 with minecraft:red_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Dauer","color":"red","bold":true}'} }
