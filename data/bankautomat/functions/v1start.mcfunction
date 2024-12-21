@@ -6,6 +6,6 @@ scoreboard objectives add PZBankA.1Ausl trigger ["Bankautomat.1: ",{"text":"Ausl
 scoreboard players set KonstBankA.1ZWEI PZBankA.1Wert 2
 
 # Spieler im Umkreis von 15 Metern bekommen 16 Rüstungsständer und 64 Smaragde.
-give @a[distance=..15] minecraft:armor_stand{EigBankA.1Alle:true,display:{Name:'{"text":"Bankautomat","color":"gold","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um einen Bankautomat"','"zu erstellen"'] },EntityTag:{NoGravity:true,Invisible:true,CustomNameVisible:true,CustomName:'{"text":"Bankautomat","color":"gold","bold":true}',Tags:["EtiBankA.1Alle","EtiBankA.1Automat"]} } 16
+give @a[distance=..15] minecraft:armor_stand[minecraft:entity_data={CustomName:'{"text":"Bankautomat","color":"gold","bold":true}',CustomNameVisible:true,Invisible:true,NoGravity:true,Tags:["EtiBankA.1Alle","EtiBankA.1Automat"],id:"minecraft:armor_stand"},minecraft:lore=['"Platziere den Rüstungsständer"','"um einen Bankautomat"','"zu erstellen"'],minecraft:custom_name='{"text":"Bankautomat","color":"gold","bold":true}',minecraft:custom_data={EigBankA.1Alle:true}] 16
 
-give @a[distance=..15] minecraft:emerald{EigBankA.1Alle:true} 64
+give @a[distance=..15] minecraft:emerald[minecraft:custom_data={EigBankA.1Alle:true}] 64

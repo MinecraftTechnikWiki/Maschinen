@@ -1,9 +1,9 @@
 # Falls der Spieler Gegenstände aus dem Spender-Ofen-Menü gedroppt hat oder ins Inventar geholt hat, werden diese gelöscht.
-clear @a[distance=..5] #ofen-rezeptmaschine:v2menu{EigOfRezM.2Menu:true}
-kill @e[distance=..2,type=minecraft:item,nbt={Item:{tag:{EigOfRezM.2Menu:true} } },sort=nearest]
+clear @a[distance=..5] *[minecraft:custom_data~{EigOfRezM.2Menu:true}]
+kill @e[distance=..2,type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{EigOfRezM.2Menu:true} } } },sort=nearest]
 
 # Bevor die Anzahl der belegten Slots ausgelesen werden kann, werden alle Menü-Gegenstände entfernt.
-data remove block ~ ~ ~ Items[{tag:{EigOfRezM.2Menu:true} }]
+data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{EigOfRezM.2Menu:true} } }]
 execute store result score VarOfRezM.2Slots PZOfRezM.2Fort run data get block ~ ~ ~ Items
 
 # Die schwarzen Glasscheiben markieren die gesperrten Slots.
@@ -13,13 +13,13 @@ item replace block ~ ~ ~ container.2 with minecraft:black_stained_glass_pane
 item replace block ~ ~ ~ container.7 with minecraft:black_stained_glass_pane
 item replace block ~ ~ ~ container.8 with minecraft:black_stained_glass_pane
 
-data modify block ~ ~ ~ Items[{id:"minecraft:black_stained_glass_pane"}].tag merge value {EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":""}'} }
+data modify block ~ ~ ~ Items[{id:"minecraft:black_stained_glass_pane"}].components merge value {"minecraft:custom_data":{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true},"minecraft:custom_name":'{"text":""}' }
 
 # Die rote Glasscheibe, zeigt mit ihrer Stapelzahl die im späteren Verlauf variert die Brenndauer an.
-item replace block ~ ~ ~ container.3 with minecraft:red_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Dauer","color":"red","bold":true}'} }
+item replace block ~ ~ ~ container.3 with minecraft:red_stained_glass_pane[minecraft:custom_name='{"text":"Dauer","color":"red","bold":true}',minecraft:custom_data={EigOfRezM.2Alle:true,EigOfRezM.2Menu:true}]
 
 # Die grüne Glasscheibe zeigt mit ihrer Stapelzahl den Erhitzungsfortschritt an.
-item replace block ~ ~ ~ container.4 with minecraft:green_stained_glass_pane{EigOfRezM.2Alle:true,EigOfRezM.2Menu:true,display:{Name:'{"text":"Fortschritt","color":"green","bold":true}'} }
+item replace block ~ ~ ~ container.4 with minecraft:green_stained_glass_pane[minecraft:custom_name='{"text":"Fortschritt","color":"green","bold":true}',minecraft:custom_data={EigOfRezM.2Alle:true,EigOfRezM.2Menu:true}]
 
 # Wenn mindestens ein Slot von den nicht gesperrten Slots belegt ist, wird geprüft ob der untere Slot belegt ist und nur dann erhält der Rahmen ein Etikett. Falls die Brenndauer mindestens noch bei eins liegt, erhält er ebenfalls das Etikett. Anschließend wird der Wert vom Rahmen in eine Variable gespeichert.
 execute if score VarOfRezM.2Slots PZOfRezM.2Fort matches 1.. if data block ~ ~ ~ Items[{Slot:6b}] run tag @s add EtiOfRezM.2Material

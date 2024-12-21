@@ -1,9 +1,9 @@
-# In der Truhe befinden sich scharze Glasscheiben, welche die nicht benötigten Slots belegen, falls man diese genommen hat, werden sie aus dem Inventar gelöscht und falls man sie gedroppt hat, werden sie als Drops in der Welt gelöscht.
-clear @a[distance=..5] minecraft:black_stained_glass_pane{EigWeRezM.2Menu:true}
-kill @e[distance=..2,type=minecraft:item,nbt={Item:{tag:{EigWeRezM.2Menu:true} } },sort=nearest]
+# In der Truhe befinden sich schwarze Glasscheiben, welche die nicht benötigten Slots belegen, falls man diese genommen hat, werden sie aus dem Inventar gelöscht und falls man sie gedroppt hat, werden sie als Drops in der Welt gelöscht.
+clear @a[distance=..5] minecraft:black_stained_glass_pane[minecraft:custom_data~{EigWeRezM.2Menu:true}]
+kill @e[distance=..2,type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{EigWeRezM.2Menu:true} } } },sort=nearest]
 
 # Bevor die Anzahl der belegten Slots ausgelesen und in eine Variable geschrieben wird, müssen erst alle schwarzen Glasscheiben entfernt werden. Danach erfolgt eine Prüfung ob mindestens ein Slot belegt wurde und nur dann wird die Rezeptblock-Funktion geladen.
-data remove block ~ ~ ~ Items[{tag:{EigWeRezM.2Menu:true} }]
+data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{EigWeRezM.2Menu:true} } }]
 execute store result score VarWeRezM.2Slots PZWeRezM.2Rezept run data get block ~ ~ ~ Items
 execute if score VarWeRezM.2Slots PZWeRezM.2Rezept matches 1.. run function werkbank-rezeptmaschine:v2rezeptblock
 
@@ -30,4 +30,4 @@ item replace block ~ ~ ~ container.24 with minecraft:black_stained_glass_pane
 item replace block ~ ~ ~ container.25 with minecraft:black_stained_glass_pane
 item replace block ~ ~ ~ container.26 with minecraft:black_stained_glass_pane
 
-data modify block ~ ~ ~ Items[{id:"minecraft:black_stained_glass_pane"}].tag merge value {EigWeRezM.2Alle:true,EigWeRezM.2Menu:true,display:{Name:'{"text":""}'} }
+data modify block ~ ~ ~ Items[{id:"minecraft:black_stained_glass_pane"}].components merge value {"minecraft:custom_data":{EigWeRezM.2Alle:true,EigWeRezM.2Menu:true},"minecraft:custom_name":'{"text":""}' }

@@ -2,13 +2,13 @@
 data modify storage tauschmaschine:v1daten "EigTausM.1Handel" set from entity @e[type=minecraft:armor_stand,tag=EtiTausM.1Automat,sort=nearest,limit=1] HandItems[0].id
 
 # Die Anzahl des ersten Gegenstands wird in die Preis-Variable gespeichert.
-execute store result score VarTausM.1Preis PZTausM.1Ausl run data get entity @e[type=minecraft:armor_stand,tag=EtiTausM.1Automat,sort=nearest,limit=1] HandItems[0].Count
+execute store result score VarTausM.1Preis PZTausM.1Ausl run data get entity @e[type=minecraft:armor_stand,tag=EtiTausM.1Automat,sort=nearest,limit=1] HandItems[0].count
 
 # Die ID vom Spieler gehaltenen Gegenstand wird in den Datenspeicher kopiert und das Ergebnis davon in eine Variable. Nur wenn es der gleiche Gegenstand war, war das Kopieren ein Fehlschlag.
 execute store success score VarTausM.1Ungleich PZTausM.1Ausl run data modify storage tauschmaschine:v1daten "EigTausM.1Handel" set from entity @s SelectedItem.id
 
 # Die Stapel-Größe des in der Hand gehaltenen Gegenstandes wird in eine Variable gespeichert.
-execute store result score VarTausM.1Stapel PZTausM.1Ausl run data get entity @s SelectedItem.Count
+execute store result score VarTausM.1Stapel PZTausM.1Ausl run data get entity @s SelectedItem.count
 
 # Nur wenn der Spieler den gleichen Gegenstand wie im Angebot hält und auch die Stapel-Größe passt, wird die Handels-Variable auf eins gesetzt.
 scoreboard players set VarTausM.1Handel PZTausM.1Ausl 0
@@ -25,7 +25,7 @@ scoreboard players operation VarTausM.1Stapel PZTausM.1Ausl -= VarTausM.1Preis P
 execute if score VarTausM.1Handel PZTausM.1Ausl matches 1 run item modify entity @s weapon.mainhand tauschmaschine:v1stapel
 
 # Der Gegenstand, den der Spieler im Tausch erhält, wird zuerst als Drop an der Spieler-Position erzeugt, sodass er aber noch nicht aufgehoben werden kann.
-execute if score VarTausM.1Handel PZTausM.1Ausl matches 1 at @s run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:stone",Count:1b},Tags:["EtiTausM.1Alle","EtiTausM.1Ware"]}
+execute if score VarTausM.1Handel PZTausM.1Ausl matches 1 at @s run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:stone",count:1},Tags:["EtiTausM.1Alle","EtiTausM.1Ware"]}
 
 # Danach werden die Daten des Gegenstands in den Drop übertragen.
 execute if score VarTausM.1Handel PZTausM.1Ausl matches 1 run data modify entity @e[type=minecraft:item,tag=EtiTausM.1Ware,sort=nearest,limit=1] Item set from entity @e[type=minecraft:armor_stand,tag=EtiTausM.1Automat,sort=nearest,limit=1] HandItems[1]

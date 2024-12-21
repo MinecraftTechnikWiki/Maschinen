@@ -5,13 +5,13 @@ data modify entity @s Items append from entity @e[distance=..2,type=minecraft:ma
 data modify storage tauschmaschine:v2daten "EigTausM.2Handel" set from entity @s Items[{Slot:11b}].id
 
 # Die Stapel-Größe wird ebenfalls in eine Variable kopiert.
-execute store result score VarTausM.2Preis PZTausM.2Wert run data get entity @s Items[{Slot:11b}].Count
+execute store result score VarTausM.2Preis PZTausM.2Wert run data get entity @s Items[{Slot:11b}].count
 
 # Nur wenn die beiden Gegenstände identisch sind, wird die Variable den Wert null besitzen, ansonsten eins.
 execute store success score VarTausM.2Ungleich PZTausM.2Wert run data modify storage tauschmaschine:v2daten "EigTausM.2Handel" set from entity @p[distance=..3] SelectedItem.id
 
 # Die Stapel-Größe die der Spieler in der Hand hält wird ausgelesen und in eine weitere Variable kopiert.
-execute store result score VarTausM.2Stapel PZTausM.2Wert run data get entity @p[distance=..3] SelectedItem.Count
+execute store result score VarTausM.2Stapel PZTausM.2Wert run data get entity @p[distance=..3] SelectedItem.count
 
 # Die Handels-Variable wird auf null gesetzt und nur wenn der zu tauschende Gegenstand identisch ist und dessen Stapel-Größe mindestens so viel ist wie vorgegeben, wird die Handels-Variable auf eins gesetzt.
 scoreboard players set VarTausM.2Handel PZTausM.2Wert 0
@@ -28,7 +28,7 @@ scoreboard players operation VarTausM.2Stapel PZTausM.2Wert -= VarTausM.2Preis P
 execute if score VarTausM.2Handel PZTausM.2Wert matches 1 run item modify entity @p[distance=..3] weapon.mainhand tauschmaschine:v2stapel
 
 # Wenn der Handel erfolgreich ist, wird dem Spieler eine Gegenstand vor die Füße gelegt, der noch nicht aufgehoben werden kann.
-execute if score VarTausM.2Handel PZTausM.2Wert matches 1 at @p[distance=..3] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:stone",Count:1b},Tags:["EtiTausM.2Alle","EtiTausM.2Ware"]}
+execute if score VarTausM.2Handel PZTausM.2Wert matches 1 at @p[distance=..3] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:stone",count:1},Tags:["EtiTausM.2Alle","EtiTausM.2Ware"]}
 
 # Anschließend werden die Daten des Gegenstands in den Drop kopiert.
 execute if score VarTausM.2Handel PZTausM.2Wert matches 1 run data modify entity @e[type=minecraft:item,tag=EtiTausM.2Ware,sort=nearest,limit=1] Item set from entity @s Items[{Slot:15b}]

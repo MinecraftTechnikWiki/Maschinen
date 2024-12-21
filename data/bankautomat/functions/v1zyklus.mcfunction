@@ -9,7 +9,8 @@ execute as @e[type=minecraft:armor_stand,tag=EtiBankA.1Automat] unless entity @s
 execute as @e[type=minecraft:armor_stand,tag=EtiBankA.1Automat] at @s store success score @s PZBankA.1Ausl if block ~ ~ ~ minecraft:crafting_table
 
 # Wenn keine Werkbank vorhanden ist, wird ein Drop erzeugt und der Automat-Rüstungsständer wird entfernt.
-execute at @e[type=minecraft:armor_stand,tag=EtiBankA.1Automat,scores={PZBankA.1Ausl=0}] run summon minecraft:item ~ ~ ~ {Item:{id:"minecraft:armor_stand",Count:1b,tag:{EigBankA.1Alle:true,display:{Name:'{"text":"Bankautomat","color":"dark_purple","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um einen Bankautomat"','"zu erstellen"'] },EntityTag:{NoGravity:true,Invisible:true,CustomNameVisible:true,CustomName:'{"text":"Bankautomat","color":"dark_purple","bold":true}',Tags:["EtiBankA.1Alle","EtiBankA.1Automat"]} } },Motion:[0.0d,0.3d,0.0d]}
+execute at @e[type=minecraft:armor_stand,tag=EtiBankA.1Automat,scores={PZBankA.1Ausl=0}] run summon minecraft:item ~ ~ ~ {Item:{components:{"minecraft:custom_data":{EigBankA.1Alle:true},"minecraft:custom_name":'{"text":"Bankautomat","color":"dark_purple","bold":true}',"minecraft:entity_data":{CustomName:'{"text":"Bankautomat","color":"dark_purple","bold":true}',CustomNameVisible:true,Invisible:true,NoGravity:true,Tags:["EtiBankA.1Alle","EtiBankA.1Automat"],id:"minecraft:armor_stand"},"minecraft:lore":['"Platziere den Rüstungsständer"','"um einen Bankautomat"','"zu erstellen"']},count:1,id:"minecraft:armor_stand"},Motion:[0.0d,0.3d,0.0d]}
+
 kill @e[type=minecraft:armor_stand,tag=EtiBankA.1Automat,scores={PZBankA.1Ausl=0}]
 
 # Wenn Spieler sich dem Automaten nähern, wird ihnen ein Etikett gegeben.

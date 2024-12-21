@@ -5,12 +5,12 @@ execute if data block ~ ~ ~ {Items:[{Slot:1b,id:"minecraft:fire_charge"}]} run t
 execute if entity @s[tag=!EtiOfRezM.1Feuerkugel] if data block ~ ~ ~ {Items:[{Slot:0b,id:"minecraft:fire_charge"},{Slot:1b,id:"minecraft:lava_bucket"}]} run tag @s add EtiOfRezM.1Rezept
 
 # Mit Etikett wird der Ofen so präpariert, dass die Feuerkugeln in den unteren Slot gelegt werden.
-execute if entity @s[tag=EtiOfRezM.1Rezept] run data modify block ~ ~ ~ Items[{Slot:1b}] set value {Slot:1b,id:"minecraft:fire_charge",Count:1b}
-execute if entity @s[tag=EtiOfRezM.1Rezept] run data modify block ~ ~ ~ Items[{Slot:1b}].Count set from block ~ ~ ~ Items[{Slot:0b}].Count
+execute if entity @s[tag=EtiOfRezM.1Rezept] run data modify block ~ ~ ~ Items[{Slot:1b}] set value {Slot:1b,id:"minecraft:fire_charge",count:1}
+execute if entity @s[tag=EtiOfRezM.1Rezept] run data modify block ~ ~ ~ Items[{Slot:1b}].count set from block ~ ~ ~ Items[{Slot:0b}].count
 execute if entity @s[tag=EtiOfRezM.1Rezept] run data remove block ~ ~ ~ Items[{Slot:0b}]
 
 # Da der Lavaeimer ersetzt wurde, wird der leere Eimer als Drop erzeugt und es ertönt ein Geräusch.
-execute if entity @s[tag=EtiOfRezM.1Rezept] run summon minecraft:item ~ ~1 ~ {Item:{id:"minecraft:bucket",Count:1b},Motion:[0.0d,0.3d,0.0d]}
+execute if entity @s[tag=EtiOfRezM.1Rezept] run summon minecraft:item ~ ~1 ~ {Item:{id:"minecraft:bucket",count:1},Motion:[0.0d,0.3d,0.0d]}
 execute if entity @s[tag=EtiOfRezM.1Rezept] run playsound minecraft:entity.wither.spawn master @a[distance=..15] ~ ~ ~ 1 1 0.1
 
 # Danach wird das Etikett wieder entfernt.
@@ -27,8 +27,8 @@ execute if entity @s[tag=EtiOfRezM.1Feuerkugel,scores={PZOfRezM.1Fort=..0}] if d
 
 # Wenn sich ein Stapel im Ofen befindet, wird die Brennzeit wieder auf das Maximum gestellt und die Stapelzahl wird um eins reduziert.
 execute if entity @s[tag=EtiOfRezM.1Stapel] run data merge block ~ ~ ~ {BurnTime:1000s}
-execute store result score @s[tag=EtiOfRezM.1Stapel] PZOfRezM.1Fort run data get block ~ ~ ~ Items[{Slot:1b}].Count
-execute if entity @s[tag=EtiOfRezM.1Stapel] store result block ~ ~ ~ Items[{Slot:1b}].Count byte 1 run scoreboard players remove @s PZOfRezM.1Fort 1
+execute store result score @s[tag=EtiOfRezM.1Stapel] PZOfRezM.1Fort run data get block ~ ~ ~ Items[{Slot:1b}].count
+execute if entity @s[tag=EtiOfRezM.1Stapel] store result block ~ ~ ~ Items[{Slot:1b}].count byte 1 run scoreboard players remove @s PZOfRezM.1Fort 1
 
 # Wenn ein Gegenstand im oberen Slot liegt und noch nicht das Etikett fürs Schnellheizen vergeben wurde, wird es gesetzt.
 tag @s[tag=EtiOfRezM.1Stapel,tag=!EtiOfRezM.1Schnellheizen] add EtiOfRezM.1Schnellheizen

@@ -3,7 +3,9 @@
   "ingredient": {
     "item": "minecraft:iron_door"
   },
-  "result": "minecraft:iron_trapdoor",
+  "result": {
+    "id": "minecraft:iron_trapdoor"
+  },
   "experience": 0.5,
   "cookingtime": 100
 }

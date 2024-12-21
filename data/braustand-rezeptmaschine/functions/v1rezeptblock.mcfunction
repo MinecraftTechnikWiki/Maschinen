@@ -1,16 +1,16 @@
 # Damit der Braustand zum Schnellbrauer wird, müssen sich in den drei Trank-Slots jeweils ein Feuerresistenz-Wurftrank befinden und Lohenpulver und Schwarzpulver in ihren jeweiligen Slots. Dann erhält der Rahmen ein Etikett zur Markierung.
-execute if data block ~ ~ ~ {Items:[{Slot:0b,id:"minecraft:splash_potion",tag:{Potion:"minecraft:fire_resistance"} },{Slot:1b,id:"minecraft:splash_potion",tag:{Potion:"minecraft:fire_resistance"} },{Slot:2b,id:"minecraft:splash_potion",tag:{Potion:"minecraft:fire_resistance"} },{Slot:3b,id:"minecraft:gunpowder"},{Slot:4b,id:"minecraft:blaze_powder"}]} run tag @s add EtiBrRezM.1Rezept
+execute if data block ~ ~ ~ {Items:[{Slot:0b,id:"minecraft:splash_potion",components:{"minecraft:potion_contents":{potion:"minecraft:fire_resistance"} } },{Slot:1b,id:"minecraft:splash_potion",components:{"minecraft:potion_contents":{potion:"minecraft:fire_resistance"} } },{Slot:2b,id:"minecraft:splash_potion",components:{"minecraft:potion_contents":{potion:"minecraft:fire_resistance"} } },{Slot:3b,id:"minecraft:gunpowder"},{Slot:4b,id:"minecraft:blaze_powder"}]} run tag @s add EtiBrRezM.1Rezept
 
 # Die Anzahl des Lohenpulvers und die des Schwarzpulvers wird ausgelesen und in separate Variablen gespeichert. Anschließend wird das Inventar des Braustandes gelöscht und in den Lohenpulver-Slot wird eine Feuerkugel gelegt.
-execute if entity @s[tag=EtiBrRezM.1Rezept] store result score VarBrRezM.1Lohenpulver PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:4b}].Count
-execute if entity @s[tag=EtiBrRezM.1Rezept] store result score VarBrRezM.1Schwarzpulver PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:3b}].Count
+execute if entity @s[tag=EtiBrRezM.1Rezept] store result score VarBrRezM.1Lohenpulver PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:4b}].count
+execute if entity @s[tag=EtiBrRezM.1Rezept] store result score VarBrRezM.1Schwarzpulver PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:3b}].count
 execute if entity @s[tag=EtiBrRezM.1Rezept] run data remove block ~ ~ ~ Items
-execute if entity @s[tag=EtiBrRezM.1Rezept] run data modify block ~ ~ ~ Items prepend value {Slot:4b,id:"minecraft:fire_charge",Count:1b}
+execute if entity @s[tag=EtiBrRezM.1Rezept] run data modify block ~ ~ ~ Items prepend value {Slot:4b,id:"minecraft:fire_charge",count:1}
 
 # Die beiden ausgelesenen Variablen werden zusammen addiert. Die Summe davon bestimmt die Anzahl der Feuerkugeln. Es werden maximal 127 Einheiten als Stapel akzeptiert, deshalb wird beim Übertragen der Summe eins vorher noch abgezogen. Anschließend werden drei Glasflaschen erzeugt und ein Geräusch abgespielt.
 execute if entity @s[tag=EtiBrRezM.1Rezept] run scoreboard players operation VarBrRezM.1Lohenpulver PZBrRezM.1Fort += VarBrRezM.1Schwarzpulver PZBrRezM.1Fort
-execute if entity @s[tag=EtiBrRezM.1Rezept] store result block ~ ~ ~ Items[{Slot:4b}].Count byte 1 run scoreboard players remove VarBrRezM.1Lohenpulver PZBrRezM.1Fort 1
-execute if entity @s[tag=EtiBrRezM.1Rezept] run summon minecraft:item ~ ~1 ~ {Item:{id:"minecraft:glass_bottle",Count:3b},Motion:[0.0d,0.3d,0.0d]}
+execute if entity @s[tag=EtiBrRezM.1Rezept] store result block ~ ~ ~ Items[{Slot:4b}].count byte 1 run scoreboard players remove VarBrRezM.1Lohenpulver PZBrRezM.1Fort 1
+execute if entity @s[tag=EtiBrRezM.1Rezept] run summon minecraft:item ~ ~1 ~ {Item:{id:"minecraft:glass_bottle",count:3},Motion:[0.0d,0.3d,0.0d]}
 execute if entity @s[tag=EtiBrRezM.1Rezept] run playsound minecraft:entity.wither.spawn master @a[distance=..15] ~ ~ ~ 1 1 0.1
 
 # Damit ist der Vorgang abgeschlossen und das Etikett wird entfernt.
@@ -32,8 +32,8 @@ execute if entity @s[tag=EtiBrRezM.1Feuerkugel,tag=!EtiBrRezM.1Stapel,scores={PZ
 
 # Wenn das Etikett vorhanden ist, wird der Brennstoff wieder aufgefüllt und die Anzahl der Feuerkugeln um eins reduziert.
 execute if entity @s[tag=EtiBrRezM.1Stapel] run data merge block ~ ~ ~ {Fuel:20b}
-execute store result score @s[tag=EtiBrRezM.1Stapel] PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:4b}].Count
-execute if entity @s[tag=EtiBrRezM.1Stapel] store result block ~ ~ ~ Items[{Slot:4b}].Count byte 1 run scoreboard players remove @s PZBrRezM.1Fort 1
+execute store result score @s[tag=EtiBrRezM.1Stapel] PZBrRezM.1Fort run data get block ~ ~ ~ Items[{Slot:4b}].count
+execute if entity @s[tag=EtiBrRezM.1Stapel] store result block ~ ~ ~ Items[{Slot:4b}].count byte 1 run scoreboard players remove @s PZBrRezM.1Fort 1
 
 # Wenn der Brennstoff mindestens bei eins liegt, wird das Etikett fürs Schnellbrauen vergeben.
 tag @s[tag=!EtiBrRezM.1Schnellbrauen,scores={PZBrRezM.1Fort=1..}] add EtiBrRezM.1Schnellbrauen

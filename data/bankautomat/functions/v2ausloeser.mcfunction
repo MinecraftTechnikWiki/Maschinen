@@ -45,8 +45,8 @@ execute if entity @s[scores={PZBankA.2Ausl=0}] run tellraw @p[distance=..1,score
 scoreboard players set @s[scores={PZBankA.2Ausl=-4,PZBankA.2Wert=128..}] PZBankA.2Ausl 0
 execute if entity @s[scores={PZBankA.2Ausl=0,PZBankA.2Wert=128..}] run tellraw @p[distance=..1,scores={PZBankA.2Ausl=-4}] ["Bankautomat.2:\n",{"text":"Man kann maximal den Wert 127 vom Konto abbuchen!","color":"red","bold":true} ]
 
-execute if entity @s[scores={PZBankA.2Ausl=-4}] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:emerald",Count:1b},Tags:["EtiBankA.2Alle","EtiBankA.2Ware"]}
-execute if entity @s[scores={PZBankA.2Ausl=-4}] store result entity @e[type=minecraft:item,tag=EtiBankA.2Ware,sort=nearest,limit=1] Item.Count byte 1 run scoreboard players get @s PZBankA.2Wert
+execute if entity @s[scores={PZBankA.2Ausl=-4}] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:emerald",count:1},Tags:["EtiBankA.2Alle","EtiBankA.2Ware"]}
+execute if entity @s[scores={PZBankA.2Ausl=-4}] store result entity @e[type=minecraft:item,tag=EtiBankA.2Ware,sort=nearest,limit=1] Item.count byte 1 run scoreboard players get @s PZBankA.2Wert
 execute if entity @s[scores={PZBankA.2Ausl=-4}] run data modify entity @e[type=minecraft:item,tag=EtiBankA.2Ware,sort=nearest,limit=1] PickupDelay set value 0
 
 execute if entity @s[scores={PZBankA.2Ausl=-4}] run scoreboard players operation @p[distance=..1,scores={PZBankA.2Ausl=-4}] PZBankA.2Wert -= @s PZBankA.2Wert

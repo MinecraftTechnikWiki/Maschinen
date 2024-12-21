@@ -46,8 +46,8 @@ scoreboard players set @s[scores={PZBankA.1Ausl=-4,PZBankA.1Wert=128..}] PZBankA
 execute if entity @s[scores={PZBankA.1Ausl=0,PZBankA.1Wert=128..}] run tellraw @p[distance=..1,scores={PZBankA.1Ausl=-4}] ["Bankautomat.1:\n",{"text":"Man kann maximal den Wert 127 vom Konto abbuchen!","color":"red","bold":true} ]
 
 # Der Drop wird erzeugt, sodass der Spieler ihn direkt aufnehmen kann.
-execute if entity @s[scores={PZBankA.1Ausl=-4}] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:emerald",Count:1b},Tags:["EtiBankA.1Alle","EtiBankA.1Ware"]}
-execute if entity @s[scores={PZBankA.1Ausl=-4}] store result entity @e[type=minecraft:item,tag=EtiBankA.1Ware,sort=nearest,limit=1] Item.Count byte 1 run scoreboard players get @s PZBankA.1Wert
+execute if entity @s[scores={PZBankA.1Ausl=-4}] run summon minecraft:item ~ ~ ~ {PickupDelay:32767s,Item:{id:"minecraft:emerald",count:1},Tags:["EtiBankA.1Alle","EtiBankA.1Ware"]}
+execute if entity @s[scores={PZBankA.1Ausl=-4}] store result entity @e[type=minecraft:item,tag=EtiBankA.1Ware,sort=nearest,limit=1] Item.count byte 1 run scoreboard players get @s PZBankA.1Wert
 execute if entity @s[scores={PZBankA.1Ausl=-4}] run data modify entity @e[type=minecraft:item,tag=EtiBankA.1Ware,sort=nearest,limit=1] PickupDelay set value 0
 
 # Der abgebuchte Betrag wird vom Konto abgezogen.
