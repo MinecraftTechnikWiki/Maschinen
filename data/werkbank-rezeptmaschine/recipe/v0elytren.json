@@ -1,0 +1,19 @@
+{
+  "type":"crafting_shaped",
+  "pattern":[
+    "sis",
+    "mlm",
+    "mfm"
+  ],
+  "key":{
+    "m": "minecraft:phantom_membrane",
+    "i": "minecraft:iron_nugget",
+    "s": "minecraft:string",
+    "l": "minecraft:leather",
+    "f": "minecraft:feather"
+  },
+  "result":{
+    "id":"minecraft:elytra",
+    "count":1
+  }
+}

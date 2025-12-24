@@ -1,0 +1,17 @@
+{
+  "type":"crafting_shaped",
+  "pattern":[
+    "pnp",
+    "ntn",
+    "pnp"
+  ],
+  "key":{
+    "n": "minecraft:nautilus_shell",
+    "p": "minecraft:prismarine_crystals",
+    "t": "minecraft:turtle_egg"
+  },
+  "result":{
+    "id":"minecraft:heart_of_the_sea",
+    "count":1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type":"crafting_shaped",
+  "pattern":[
+    "lll",
+    "lsl",
+    " h "
+  ],
+  "key":{
+    "l": "minecraft:leather",
+    "h": "minecraft:tripwire_hook",
+    "s": "minecraft:string"
+  },
+  "result":{
+    "id":"minecraft:saddle",
+    "count":1
+  }
+}
